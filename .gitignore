@@ -1,0 +1,17 @@
+# the built binary
+/scurve-accomplishment-billing-statement
+/scurve-accomplishment-billing-statement.exe
+
+# the register — these are a contractor's billings, never commit them
+*-data.json
+*-data.json.tmp-*
+*.swa.csv
+*.billing.csv
+
+# editor and OS litter
+.tmp/
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

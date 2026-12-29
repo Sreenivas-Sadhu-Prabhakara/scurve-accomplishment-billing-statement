@@ -1,0 +1,117 @@
+/* SCurve — the components the shared kit does not carry: the contract-figure
+   form, the billing records with their cover and Statement of Work
+   Accomplished, the S-curve plot and the slippage colours. Everything is built
+   from the kit's own tokens so light and dark both work, and no size or colour
+   is set through an inline style attribute (the strict content-security policy
+   blocks those), only through classes and SVG presentation attributes. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel > p.hint, .panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 74ch; margin: 0 0 12px; }
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.toggles { display: grid; gap: 8px; margin: 2px 0 14px; }
+.toggles label { display: flex; gap: 9px; align-items: baseline; font-size: .87rem; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface-2); cursor: pointer; }
+.toggles input { margin: 0; flex: none; }
+
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+.note.law { font-weight: 600; color: var(--ink-2); }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; }
+.counts .c { flex: 1 1 150px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+
+/* tables */
+.tablewrap { overflow-x: auto; margin: 6px 0; }
+table.breakdown td.mono, table.breakdown td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.breakdown td .sub2 { display: block; font-size: .78rem; color: var(--ink-3); white-space: normal; }
+table.board { min-width: 560px; }
+table.breakdown button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+table.breakdown button:hover { color: var(--ink); border-color: var(--ink-3); }
+table.breakdown button.danger:hover { color: var(--bad); border-color: var(--bad); }
+table.breakdown input { width: 100%; box-sizing: border-box; font: inherit; padding: 5px 8px;
+  border: 1px solid var(--line-2); border-radius: 7px; background: var(--surface); color: var(--ink); }
+table.breakdown .warnqty { color: var(--bad); font-size: .76rem; display: block; }
+
+.statusbadge { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px;
+  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-3); }
+.statusbadge.settled { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.statusbadge.unsettled { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--line)); }
+
+/* a recorded billing: the cover (money) over the statement (lines) */
+.billing { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 16px 18px; margin: 14px 0; border-top: 3px solid var(--tool); }
+.billing.correction { border-top-color: var(--warn); }
+.billing > h4 { margin: 0; font-size: 1.05rem; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.billing .meta { font-size: .82rem; color: var(--ink-3); margin: 3px 0 10px; }
+.billing .draft { font-family: var(--mono); font-size: .68rem; padding: 2px 8px; border-radius: 5px;
+  color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 40%, var(--line)); background: color-mix(in srgb, var(--bad) 8%, transparent); }
+.billing .ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+
+.cover { list-style: none; padding: 0; margin: 10px 0 0; }
+.cover li { display: flex; justify-content: space-between; gap: 14px; font-size: .9rem; color: var(--ink-2);
+  padding: 7px 0; border-top: 1px solid var(--line); }
+.cover li .amt { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cover li.total { font-weight: 800; color: var(--ink); border-top: 2px solid var(--line-2); }
+.cover li.total .amt { color: var(--tool-text); font-size: 1.05rem; }
+.cover li.neg .amt { color: var(--bad); }
+.cover li.sub3 { font-size: .82rem; color: var(--ink-3); border: none; padding: 2px 0; }
+
+.accbar { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; flex-wrap: wrap; }
+.accbar .big { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--tool-text); }
+.accbar .slip { font-size: .82rem; font-family: var(--mono); padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--line-2); background: var(--surface-2); }
+.accbar .slip.behind { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); }
+.accbar .slip.ahead { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.accbar .slip.on { color: var(--ink-2); }
+
+.billwarn { font-size: .84rem; border-radius: 8px; padding: 9px 12px; margin: 10px 0 0;
+  border: 1px solid var(--line); border-left: 3px solid var(--bad); background: color-mix(in srgb, var(--bad) 6%, var(--surface-2)); color: var(--bad); }
+
+.swa-exports { margin: 12px 0 0; }
+
+/* the slippage row colours */
+td.slip-behind { color: var(--bad); font-weight: 700; }
+td.slip-ahead { color: var(--ok); font-weight: 700; }
+
+/* S-curve plot */
+.plot { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 14px; margin: 8px 0 14px; }
+.plot svg { display: block; width: 100%; height: auto; }
+.plot .axis { stroke: var(--line-2); stroke-width: 1; }
+.plot .grid { stroke: var(--line); stroke-width: 1; }
+.plot .planned { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 4; }
+.plot .actual { fill: none; stroke: var(--tool); stroke-width: 2.5; }
+.plot .dot-actual { fill: var(--tool); }
+.plot .dot-planned { fill: var(--ink-3); }
+.plot .lbl { fill: var(--ink-3); font-size: 11px; font-family: var(--mono); }
+.plot .legend { fill: var(--ink-2); font-size: 12px; }
+.plot-empty { font-size: .9rem; color: var(--ink-3); padding: 20px 0; }
+
+@media (max-width: 620px) {
+  .row2, .row3 { grid-template-columns: 1fr; }
+  .counts .c { flex-basis: calc(50% - 5px); }
+  #data-file { display: none; }
+  .brand .tag { display: none; }
+}
+
+@media print {
+  .tabs, .flash, .btnrow, .toggles, #project-form, #item-form, #billing-form, .home, .themer { display: none; }
+  .panel[hidden] { display: block !important; }
+  .panel { border: none; padding: 0; margin: 0; }
+  .billing { break-inside: avoid; }
+  .hero .lede, .hero .who, .panel p.hint { display: none; }
+}

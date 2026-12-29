@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>SCurve — Accomplishment Billing &amp; Statement of Work Accomplished · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for Philippine contractors: load the bill of quantities, enter the cumulative quantity of each item done, and get the weighted accomplishment, the value of work to date, the advance recouped and retention withheld, the amount due this progress billing, and the planned-versus-actual S-curve. Runs offline; exports the Statement of Work Accomplished and the billing cover.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> SCurve <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Construction · Philippines</p>
+    <h1>Accomplishment billing and the Statement of Work Accomplished</h1>
+    <p class="lede">Progress billing is paid on the weighted percentage of accomplishment against an S-curve, but the Statement of Work Accomplished too often lives in an ad-hoc spreadsheet that mis-weights items and cannot show the slippage the engineer asks for. This builds it properly, on your own machine, from the bill of quantities and the quantities actually done.</p>
+    <div class="who">
+      <span class="pill">PH contractors on DPWH and private progress-billing projects</span>
+      <span class="pill reg">Figures from the IRR of RA 12009</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You load the <strong>bill of quantities</strong> — each line's item number, unit, contract quantity and unit price. The tool derives each line's amount and its <strong>cost weight</strong> (its share of the contract), and the whole contract amount. Then, for each progress billing, you enter the <strong>cumulative quantity</strong> of each item done to the end of the period, and the tool works out:</p>
+    <ul>
+      <li>the <strong>weighted percentage of accomplishment</strong> to date — the peso value of work done divided by the contract amount, never the sum of rounded item weights;</li>
+      <li>the <strong>value of work accomplished</strong> this period and to date;</li>
+      <li>the <strong>advance payment recouped</strong>, proportional to the work done, never more than the advance taken;</li>
+      <li>the <strong>retention withheld</strong> — ten per cent of the amount due before the other deductions, until the work reaches the release point;</li>
+      <li>the <strong>amount due this billing</strong>, net of the previous billings; and</li>
+      <li>the <strong>planned-versus-actual S-curve</strong> and the slippage for each period.</li>
+    </ul>
+    <p>It exports a Statement of Work Accomplished (the line detail) and a progress-billing cover (the money summary), and prints both.</p>
+
+    <h2>Who it's for</h2>
+    <p>Philippine contractors billing progress on <strong>DPWH</strong> and private projects — the small and medium outfits where the person building the billing is also running the site. One register is one contract.</p>
+
+    <h2>The rules it implements</h2>
+    <p>The default figures are those confirmed in the Open MSME law check against the <strong>Implementing Rules and Regulations of the New Government Procurement Act (Republic Act No. 12009)</strong>, verified 22 December 2026. They are defaults: your own contract sets its own, and the arithmetic follows your figure once you save it.</p>
+    <ul>
+      <li><strong>Which law applies.</strong> A government project <strong>advertised on or after 25 February 2025</strong> follows RA 12009; one advertised earlier follows the old RA 9184; a private contract follows the contract. The tool asks for the advertisement date and names the governing law — it does not guess when the date is blank.</li>
+      <li><strong>Advance payment ceiling — 15%.</strong> At most fifteen per cent of the contract price, against a security. The tool records the advance you actually received, not a percentage, and recoups it in proportion to the work done.</li>
+      <li><strong>Retention — 10%, released at 50%.</strong> Ten per cent of the amount due before the other deductions, until the work is half complete; beyond that, further work is retained only if you say the work is behind schedule or not yet satisfactory — a judgement the tool leaves to you.</li>
+      <li><strong>Liquidated / delay damages</strong> are <em>not</em> computed here: the unperformed cost and the approved time extension are the engineer's to determine. The floor the law sets (at least 0.1% of the unperformed cost per day) is quoted for reference only.</li>
+      <li><strong>Warranty security rate</strong> and the detailed treatment of negative slippage were <em>not settled</em> in the law check. The tool ships the warranty rate <strong>unset</strong> and asks you for it, rather than printing a figure it cannot stand behind.</li>
+    </ul>
+    <p>Source for all of the above: the IRR of RA 12009, Annex A — <code>https://dbm.gov.ph/wp-content/uploads/Issuances/2025/GPPB-Resolution/IRR-RA-12009-Annex-A.pdf</code>.</p>
+
+    <h2>A worked example</h2>
+    <p class="note"><strong>These numbers are made up, to show the shape.</strong> Do not copy them. Your own bill of quantities and quantities done are the only right figures.</p>
+    <p>A road contract of three items — earthworks, subbase and pavement — totalling <strong>PHP 5,000,000.00</strong>, with a 15% advance of <strong>PHP 750,000.00</strong>, 10% retention releasing at 50%.</p>
+    <p>At the end of month one, 800 of 2,000 cu.m of earthworks and 300 of 1,500 cu.m of subbase are done, and no pavement. The value of work done is <strong>PHP 640,000.00</strong>, so accomplishment is <strong>12.8%</strong> (640,000 ÷ 5,000,000). The advance recouped is 750,000 × 12.8% = <strong>PHP 96,000.00</strong>; the retention is 10% of 640,000 = <strong>PHP 64,000.00</strong>; the amount due this billing is 640,000 − 96,000 − 64,000 = <strong>PHP 480,000.00</strong>.</p>
+    <p>By the end of month two, earthworks and subbase are complete and 400 of 1,000 sq.m of pavement are done: value <strong>PHP 3,500,000.00</strong>, 70% accomplished. Because the work has passed the 50% release point, retention stays at the 50% figure (PHP 250,000.00) rather than rising to 10% of the whole. The amount due this billing is <strong>PHP 2,245,000.00</strong>. If the programme planned 75% by month two, the S-curve shows a slippage of −5% — behind programme.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o scurve-accomplishment-billing-statement .
+./scurve-accomplishment-billing-statement
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./scurve-accomplishment-billing-statement -addr 127.0.0.1:8137 -data ~/my-contract.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds the contract, the bill of quantities and the billings. It is written with owner-only permissions and written atomically — to a temporary file, then renamed into place — so an interrupted write cannot corrupt what you had. An empty or unreadable file is refused loudly rather than opened as a blank register, because a billing register that silently reads as empty is the most dangerous failure this tool could have. Back it up by copying that one file; it is readable by its owner and nobody else.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong>: no account, no telemetry, no update check, no third-party script or font, and no connection to any agency portal.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Weighted accomplishment, done right</h3>
+        <p>The percentage comes from the peso value of work done against the peso contract amount, computed in integer centavos — never the sum of rounded item weights, which do not add to exactly 100%.</p>
+      </div>
+      <div class="feat">
+        <h3>The deduction chain</h3>
+        <p>Advance recoupment proportional to the work done and capped at the advance; retention at ten per cent to the release point; the amount due this billing net of the previous ones. Every line is shown and every line is exact to the centavo.</p>
+      </div>
+      <div class="feat">
+        <h3>Planned-versus-actual S-curve</h3>
+        <p>Enter the programme's planned cumulative percentages; the actual curve is read from your billings. The slippage is actual minus planned — a negative figure is behind programme, stated in those words.</p>
+      </div>
+      <div class="feat">
+        <h3>Append-only billings</h3>
+        <p>A progress billing is a claim documented for audit, so the run is append-only: no edit, no delete. A correction is a new billing that supersedes the old one, which stays in the file. Every total is derived by reading the billings back.</p>
+      </div>
+      <div class="feat">
+        <h3>Frozen snapshots</h3>
+        <p>Each billing keeps its own snapshot of the unit prices and rates it used, so fixing a typo on the live bill of quantities later never rewrites a figure already claimed.</p>
+      </div>
+      <div class="feat">
+        <h3>No over-billing</h3>
+        <p>A cumulative quantity above the contract quantity needs a variation order, which this tool does not issue — so it is refused, not silently billed. A period that goes backwards shows a negative amount, loudly, rather than being floored to zero.</p>
+      </div>
+    </div>
+
+    <details class="assumptions">
+      <summary>Every figure, and what it is based on</summary>
+      <p><strong>Retention 10%, released at 50% of the contract.</strong> IRR of RA 12009. The release beyond 50% is conditional on the work being on schedule and satisfactory — a judgement you make per billing, not one the tool makes for you.</p>
+      <p><strong>Advance payment ceiling 15%.</strong> IRR of RA 12009. The tool records the advance actually received and recoups it in proportion to accomplishment.</p>
+      <p><strong>Liquidated / delay damages: not computed.</strong> At least 0.1% of the unperformed cost per day is the statutory floor; the unperformed cost and any approved time extension are the engineer's to determine, so the tool only quotes the rate and lets you enter any such deduction yourself.</p>
+      <p><strong>Warranty security rate: shipped unset.</strong> The law check could not settle the percentage, so the tool asks you for it rather than printing a guess.</p>
+      <p><strong>The exports are this tool's own layout.</strong> The Statement of Work Accomplished and the cover are laid out in this tool's own working format — not the prescribed DPWH, agency or COA form. Every export says so and is stamped DRAFT until you confirm the contract figures. Check every column against the current prescribed form before filing.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>This is a planning and documentation aid, not legal, accounting or engineering advice.</strong> It files nothing, it is connected to no agency system, and it knows only what you type in: a quantity typed wrongly stays wrong, and an item you did not add cannot appear. Confirm every figure, rate and layout against your own contract and the current prescribed forms before you act on anything here. Part of <strong>Open MSME</strong>, free tools for small businesses.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

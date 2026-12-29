@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>SCurve — Accomplishment Billing &amp; Statement of Work Accomplished · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> SCurve <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Construction · Philippines</p>
+    <h1>Accomplishment billing and Statement of Work Accomplished</h1>
+    <p class="lede">Load the bill of quantities with its cost weights, enter the cumulative quantity of each item done, and this works out the weighted percentage of accomplishment, the value of work to date, the advance recouped and the retention withheld, the amount due this billing, and the planned-versus-actual S-curve. It runs on your own machine and sends nothing anywhere.</p>
+    <div class="who">
+      <span class="pill">PH contractors on DPWH and private progress-billing projects</span>
+      <span class="pill reg">Figures from the IRR of RA 12009</span>
+      <span class="pill">Your billings stay on this machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="contract" aria-pressed="true">Contract</button>
+    <button type="button" data-tab="boq" aria-pressed="false">Bill of quantities</button>
+    <button type="button" data-tab="billings" aria-pressed="false">Progress billings</button>
+    <button type="button" data-tab="scurve" aria-pressed="false">S-curve</button>
+    <button type="button" data-tab="about" aria-pressed="false">Data &amp; scope</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── contract ───────── -->
+  <section class="card panel" id="panel-contract">
+    <h2>The contract and its figures</h2>
+    <p class="hint">Everything the billing arithmetic depends on. The retention, the release point and the advance ceiling default to the figures confirmed in the Open MSME law check against the IRR of RA 12009 (verified 22 December 2026), but a specific contract sets its own and the arithmetic follows yours once you save them.</p>
+    <form id="project-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="pr-name">Project name</label>
+          <div class="inp"><input type="text" id="pr-name" placeholder="Rehabilitation of &hellip; road"></div>
+        </div>
+        <div class="field">
+          <label for="pr-contract-id">Contract ID</label>
+          <div class="inp"><input type="text" id="pr-contract-id" placeholder="25A00123"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pr-contractor">Contractor</label>
+          <div class="inp"><input type="text" id="pr-contractor"></div>
+        </div>
+        <div class="field">
+          <label for="pr-agency">Implementing agency / owner</label>
+          <div class="inp"><input type="text" id="pr-agency" placeholder="DPWH district engineering office"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pr-kind">Project type</label>
+          <select id="pr-kind">
+            <option value="gov">Government project</option>
+            <option value="private">Private contract</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pr-advertised">Date advertised <span class="hint">decides which procurement law applies</span></label>
+          <div class="inp"><input type="date" id="pr-advertised"></div>
+        </div>
+      </div>
+      <p class="note" id="pr-law"></p>
+      <div class="row3">
+        <div class="field">
+          <label for="pr-retention">Retention <span class="hint">% of amount due before deductions</span></label>
+          <div class="inp has-suf"><input type="text" id="pr-retention" inputmode="decimal" placeholder="10"><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="pr-release">Release point <span class="hint">% of contract complete</span></label>
+          <div class="inp has-suf"><input type="text" id="pr-release" inputmode="decimal" placeholder="50"><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="pr-currency">Currency</label>
+          <div class="inp"><input type="text" id="pr-currency" maxlength="8" placeholder="PHP"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pr-advance">Advance payment received <span class="hint">the amount, not a %; ceiling is 15% of contract</span></label>
+          <div class="inp"><input type="text" id="pr-advance" inputmode="decimal" placeholder="0.00"></div>
+        </div>
+        <div class="field">
+          <label for="pr-warranty">Warranty security <span class="hint">% — unsettled; set from your own contract</span></label>
+          <div class="inp has-suf"><input type="text" id="pr-warranty" inputmode="decimal" placeholder="set from contract"><span class="suf">%</span></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label for="pr-confirmed"><input type="checkbox" id="pr-confirmed"> I have checked every figure above against this contract. Until this is ticked, every billing and export is stamped DRAFT and must not be filed.</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the contract</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Where the default figures come from</h3>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown" id="sources-table">
+        <thead><tr><th>Rule</th><th>Figure</th><th>Effective</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">A verdict on which law applies is shown from the advertisement date you enter; it is not legal advice. A figure marked <em>unsettled</em> was not resolved in the law check and ships unset — you enter your own.</p>
+  </section>
+
+  <!-- ───────── bill of quantities ───────── -->
+  <section class="card panel" id="panel-boq" hidden>
+    <h2>Bill of quantities</h2>
+    <p class="hint">Each line as the contract writes it: the item number, the contract quantity and the unit price. The amount and the cost weight are worked out for you. The weight is shown so you can see which items carry the billing; the accomplishment figure is never worked out by summing these rounded weights, always from the peso value of work done.</p>
+    <form id="item-form" autocomplete="off">
+      <input type="hidden" id="it-id" value="0">
+      <div class="row2">
+        <div class="field">
+          <label for="it-no">Item number</label>
+          <div class="inp"><input type="text" id="it-no" required placeholder="B.3(1)"></div>
+        </div>
+        <div class="field">
+          <label for="it-unit">Unit</label>
+          <div class="inp"><input type="text" id="it-unit" required placeholder="cu.m"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="it-desc">Description</label>
+        <div class="inp"><input type="text" id="it-desc" required placeholder="Embankment from roadway excavation"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="it-qty">Contract quantity</label>
+          <div class="inp"><input type="text" id="it-qty" required inputmode="decimal" placeholder="2,000"></div>
+        </div>
+        <div class="field">
+          <label for="it-price">Unit price</label>
+          <div class="inp"><input type="text" id="it-price" required inputmode="decimal" placeholder="350.00"></div>
+        </div>
+      </div>
+      <p class="note" id="it-lookalike" hidden></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="it-submit">Add the line</button>
+        <button class="btn ghost" type="reset" id="it-reset">Clear</button>
+      </div>
+    </form>
+
+    <div class="counts" id="boq-counts"></div>
+    <div id="boq-list"></div>
+  </section>
+
+  <!-- ───────── progress billings ───────── -->
+  <section class="card panel" id="panel-billings" hidden>
+    <h2>Record a progress billing</h2>
+    <p class="hint">Enter the cumulative quantity of each item done to the end of the period — the total to date, not just this period's. The run of billings is append-only: to correct a billing you record a new one that supersedes it, and the old one stays in the file. Recording time is this machine's today; the period ending is the date you give.</p>
+    <form id="billing-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="bl-period">Progress billing no.</label>
+          <div class="inp"><input type="number" id="bl-period" min="1" max="600" step="1" required></div>
+        </div>
+        <div class="field">
+          <label for="bl-ending">Period ending</label>
+          <div class="inp"><input type="date" id="bl-ending"></div>
+        </div>
+        <div class="field">
+          <label for="bl-supersedes">Correcting billing</label>
+          <select id="bl-supersedes"><option value="0">New billing (not a correction)</option></select>
+        </div>
+      </div>
+      <div class="tablewrap" tabindex="0">
+        <table class="breakdown board" id="billing-items">
+          <thead><tr><th>Item</th><th>Unit</th><th class="num">Contract qty</th><th>Cumulative qty to date</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty" id="billing-noitems" hidden>Add the bill of quantities first — there is nothing to bill against.</p>
+      <div class="toggles">
+        <label for="bl-continue"><input type="checkbox" id="bl-continue"> Hold retention on work beyond the release point (tick if the work is behind schedule or not yet satisfactory)</label>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="bl-other">Other deductions this period <span class="hint">e.g. liquidated damages or withholding the agency applies; optional</span></label>
+          <div class="inp"><input type="text" id="bl-other" inputmode="decimal" placeholder="0.00"></div>
+        </div>
+        <div class="field">
+          <label for="bl-other-note">Reason for the deduction</label>
+          <div class="inp"><input type="text" id="bl-other-note"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bl-note">Note <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="bl-note"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="bl-submit">Record this billing</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Recorded billings</h3>
+    <p class="hint">Worst first is not the order here — billings run in period order. Each shows its progress-billing cover (the money) above its Statement of Work Accomplished (the line detail). Superseded billings are not shown.</p>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="billings-print">Print the billings</button>
+    </div>
+    <div id="billings-list"></div>
+  </section>
+
+  <!-- ───────── s-curve ───────── -->
+  <section class="card panel" id="panel-scurve" hidden>
+    <h2>Planned versus actual S-curve</h2>
+    <p class="hint">The programme of work gives a planned cumulative percentage for each period. Enter them below. The actual curve is read from your recorded billings. Slippage is actual minus planned: a negative figure is behind the programme.</p>
+    <div id="curve-plot"></div>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown" id="slippage-table">
+        <thead><tr><th>Period</th><th class="num">Planned</th><th class="num">Actual</th><th class="num">Slippage</th><th>Against programme</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="slippage-empty" hidden>Record a billing and set a planned curve to see the slippage.</p>
+
+    <h3 class="sub">Planned curve</h3>
+    <p class="hint">One row per period. The planned figure is the cumulative percentage of the whole contract the programme expects by the end of that period. These are your programme's figures, not the tool's.</p>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown" id="planned-edit">
+        <thead><tr><th class="num">Period</th><th>Label</th><th class="num">Planned %</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="pl-period">Period no.</label>
+        <div class="inp"><input type="number" id="pl-period" min="1" max="600" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="pl-label">Label</label>
+        <div class="inp"><input type="text" id="pl-label" placeholder="Month 1"></div>
+      </div>
+      <div class="field">
+        <label for="pl-pct">Planned %</label>
+        <div class="inp has-suf"><input type="text" id="pl-pct" inputmode="decimal" placeholder="15"><span class="suf">%</span></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="pl-add">Add or update the period</button>
+    </div>
+  </section>
+
+  <!-- ───────── data & scope ───────── -->
+  <section class="card panel" id="panel-about" hidden>
+    <h2>Data and scope</h2>
+
+    <h3 class="sub">What this tool does not do</h3>
+    <p class="hint">It computes the accomplishment and the billing from what you type in. It does <strong>not</strong> file anything, it is connected to no agency system, and it makes no outbound network call. It issues no variation order: a quantity above the contract quantity is refused, not billed. It does not compute liquidated damages, VAT or withholding tax — those are the engineer's and the BIR's to determine; you enter any such deduction yourself. It is a planning and documentation aid, not legal, accounting or engineering advice.</p>
+
+    <h3 class="sub">The exports are this tool's own layout</h3>
+    <p class="hint">The Statement of Work Accomplished and the progress-billing cover you download are laid out in <strong>this tool's own working format</strong>. They are <strong>not</strong> the prescribed DPWH, agency or COA form. Every export says so on its face and is stamped DRAFT until you confirm the contract figures. Check every column against the current prescribed form before you file anything built from this.</p>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file, at the path below. It holds your contract, your bill of quantities and your billings. It is written with owner-only permissions and written atomically, so an interrupted save cannot corrupt what you had. Back it up by copying that one file. It is readable by its owner — you — and nobody else.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+
+    <h3 class="sub">Related Open MSME tools</h3>
+    <p class="hint">Part of <strong>Open MSME</strong>, free tools for small businesses. These construction tools cover neighbouring jobs — this one does not rebuild them. Plain text to copy into your own browser; nothing here contacts them.</p>
+    <pre tabindex="0">RAbill — running-account bill generator
+  https://sreenivas-sadhu-prabhakara.github.io/rabill-running-account-bill-generator/
+HoldBack — retention, DLP &amp; bank-guarantee release tracker
+  https://sreenivas-sadhu-prabhakara.github.io/holdback-retention-dlp-bank-guarantee/
+DUPAdesk — DPWH detailed estimate builder
+  https://sreenivas-sadhu-prabhakara.github.io/dupadesk-dpwh-detailed-estimate-builder/</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your billings stay on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
