@@ -46,10 +46,16 @@ table.breakdown input { width: 100%; box-sizing: border-box; font: inherit; padd
   border: 1px solid var(--line-2); border-radius: 7px; background: var(--surface); color: var(--ink); }
 table.breakdown .warnqty { color: var(--bad); font-size: .76rem; display: block; }
 
-.statusbadge { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px;
-  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-3); }
-.statusbadge.settled { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
-.statusbadge.unsettled { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--line)); }
+/* The colour is carried by the border and a dot, never by the text alone: the
+   text stays at a high-contrast ink so small type passes WCAG AA, and the
+   status does not rely on colour vision. */
+.statusbadge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: .68rem;
+  padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.statusbadge::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--ink-3); flex: none; }
+.statusbadge.settled { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.statusbadge.settled::before { background: var(--ok); }
+.statusbadge.unsettled { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.statusbadge.unsettled::before { background: var(--warn); }
 
 /* a recorded billing: the cover (money) over the statement (lines) */
 .billing { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
@@ -59,7 +65,8 @@ table.breakdown .warnqty { color: var(--bad); font-size: .76rem; display: block;
 .billing .meta { font-size: .82rem; color: var(--ink-3); margin: 3px 0 10px; }
 .billing .draft { font-family: var(--mono); font-size: .68rem; padding: 2px 8px; border-radius: 5px;
   color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 40%, var(--line)); background: color-mix(in srgb, var(--bad) 8%, transparent); }
-.billing .ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+/* confirmed: ink text (passes small-type contrast), green carried by the border */
+.billing .ok { color: var(--ink-2); border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); background: color-mix(in srgb, var(--ok) 8%, transparent); }
 
 .cover { list-style: none; padding: 0; margin: 10px 0 0; }
 .cover li { display: flex; justify-content: space-between; gap: 14px; font-size: .9rem; color: var(--ink-2);
@@ -74,8 +81,8 @@ table.breakdown .warnqty { color: var(--bad); font-size: .76rem; display: block;
 .accbar .big { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--tool-text); }
 .accbar .slip { font-size: .82rem; font-family: var(--mono); padding: 2px 8px; border-radius: 6px;
   border: 1px solid var(--line-2); background: var(--surface-2); }
-.accbar .slip.behind { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); }
-.accbar .slip.ahead { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.accbar .slip.behind { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.accbar .slip.ahead { color: var(--ink-2); border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
 .accbar .slip.on { color: var(--ink-2); }
 
 .billwarn { font-size: .84rem; border-radius: 8px; padding: 9px 12px; margin: 10px 0 0;
@@ -83,9 +90,11 @@ table.breakdown .warnqty { color: var(--bad); font-size: .76rem; display: block;
 
 .swa-exports { margin: 12px 0 0; }
 
-/* the slippage row colours */
+/* the slippage row colours; "behind" is the warning and keeps the red (which
+   passes contrast). "ahead" stays ink — the words in the next column carry the
+   meaning, so colour is never the sole signal. */
 td.slip-behind { color: var(--bad); font-weight: 700; }
-td.slip-ahead { color: var(--ok); font-weight: 700; }
+td.slip-ahead { color: var(--ink); font-weight: 700; }
 
 /* S-curve plot */
 .plot { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
